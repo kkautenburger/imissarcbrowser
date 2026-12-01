@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.4.1] - 2026-12-01
+
+- Fix glob patterns matching URLs they should not. The URL is now cut into scheme, host and the rest before wildcards
+  apply, so a wildcard in the host no longer runs into the path, query, fragment or userinfo. `!*://github.com/*` no
+  longer matches `https://evil.com/?r=https://github.com/x`, and `!github.*` no longer matches
+  `https://github.com@evil.com/`.
+- Lower-case the scheme and host of a glob to match Firefox's request URLs, accept a trailing dot after the host, and
+  let a URL glob without a path match the bare origin. Reject an empty glob and collapse repeated `*`.
+- Fix the release workflow for the new name. It now collects `imissarcbrowser-<version>.xpi` and reads release notes
+  from a dated changelog heading. Remove `scripts/prepare-release.sh`, which pushed to `main` and needed an
+  `Unreleased` section; the readme describes the pull request and tag steps instead.
+
 ## [v1.4.0] - 2026-12-01
 
 Private fork of [Container Router](https://github.com/RashKash103/container-router) v1.3.0 (MPL-2.0), renamed

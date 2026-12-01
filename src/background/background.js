@@ -197,15 +197,27 @@
     // BEGIN patternToRegExpSource
     // KEEP IN SYNC with src/settings/urlPatternSuggestions.mjs (see tests/globPattern.test.mjs).
     // "!" prefix = glob (as in Containerise); anything else is a regular expression.
+    // The URL is cut into scheme, host and the rest before wildcards are applied, so a
+    // host wildcard cannot run into the path, query, fragment or userinfo.
     const patternToRegExpSource = function (pattern) {
         if (!pattern.startsWith('!')) return pattern;
-        const glob = pattern.slice(1);
-        const isUrlGlob = glob.includes('://');
-        const wildcard = isUrlGlob ? {'*': '.*', '?': '.'} : {'*': '[^/?#]*', '?': '[^/?#]'};
-        const body = [...glob]
-            .map(char => wildcard[char] ?? char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        const glob = pattern.slice(1).trim().replace(/\*+/g, '*');
+        if (!glob) throw new SyntaxError('A glob needs something after "!".');
+        const wildcards = (text, star, one) => [...text]
+            .map(char => char === '*' ? star : char === '?' ? one : char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
             .join('');
-        return isUrlGlob ? `^${body}$` : `^https?://${body}(?::\\d+)?(?:[/?#].*)?$`;
+        const cut = glob.search(/:\/\/|[/#]/);
+        const isUrlGlob = cut !== -1 && glob.startsWith('://', cut);
+        const scheme = isUrlGlob
+            ? wildcards(glob.slice(0, cut).toLowerCase(), '[a-z][a-z0-9+.-]*', '[a-z0-9+.-]')
+            : 'https?';
+        const rest = isUrlGlob ? glob.slice(cut + 3) : glob;
+        const hostEnd = rest.search(/[/#]/);
+        const host = (hostEnd === -1 ? rest : rest.slice(0, hostEnd)).toLowerCase();
+        const tail = hostEnd === -1 ? '' : rest.slice(hostEnd);
+        const hostSource = wildcards(host, '[^/?#@:]*', '[^/?#@:]');
+        const tailSource = tail ? wildcards(tail, '.*', '.') : '(?:[/?#].*)?';
+        return `^${scheme}://(?:[^/?#@]*@)?${hostSource}\\.?(?::\\d+)?${tailSource}$`;
     };
     // END patternToRegExpSource
 

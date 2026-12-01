@@ -159,30 +159,28 @@ in `dist/`.
 
 ### Releasing
 
-Releases are built and published by GitHub Actions. Add the release notes under `Unreleased` in `changelog.md` and commit them, then from a clean,
-synchronized `main` branch run:
+Releases are built and published by GitHub Actions. `main` is protected, so the release goes in through a pull request that sets the new version in
+`package.json` and `src/extension/manifest.json` and adds a dated heading to `changelog.md`, for example `## [v1.4.1] - 2026-12-02`. There is no
+`Unreleased` section. After the pull request merges, tag the merge commit and push the tag:
 
 ```shell
-./scripts/prepare-release.sh 1.3.0
+git checkout main && git pull && git tag v1.4.1 && git push origin v1.4.1
 ```
-
-The script promotes the `Unreleased` notes into a section for the new tag, sets the version in `package.json` and `src/extension/manifest.json`,
-commits, and pushes `main` followed by the `v1.3.0` tag. Pass `--dry-run` to see the edits it would make without committing or pushing anything.
 
 Pushing a `v*` tag runs `.github/workflows/release.yaml`, which checks that the tag matches the packaged version, installs dependencies, runs the
 tests, builds, lints, and publishes a GitHub Release containing:
 
-- `container_router-<version>.xpi`, the package to upload to addons.mozilla.org
-- `container_router-<version>-source.zip`, the source archive required for review
+- `imissarcbrowser-<version>.xpi`, the package to upload to addons.mozilla.org
+- `imissarcbrowser-<version>-source.zip`, the source archive required for review
 - `SHA256SUMS`, SHA-256 checksums for both
 
-If the workflow fails, remove the tag with `git tag -d v1.3.0 && git push origin :refs/tags/v1.3.0`, fix the problem, and prepare the release again.
+If the workflow fails, remove the tag with `git tag -d v1.4.1 && git push origin :refs/tags/v1.4.1`, fix the problem in a pull request, and tag again.
 
 ### Reproducing the build for AMO review
 
 The packaged extension contains `settings/settings.bundle.js`, which webpack generates and minifies from `src/settings/`. Add-ons that ship generated
 code must be submitted to [addons.mozilla.org](https://addons.mozilla.org/) together with their source. `gulp dist` writes both artifacts: the
-installable `dist/container_router-<version>.xpi` and the matching source archive `dist/src.zip`.
+installable `dist/imissarcbrowser-<version>.xpi` and the matching source archive `dist/src.zip`.
 
 Build environment:
 
