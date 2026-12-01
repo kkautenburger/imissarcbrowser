@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.4.2] - 2026-12-01
+
+- Pin Yarn 4.19.0 in `mise.toml`, the current release, and regenerate `yarn.lock` with it. Dependabot writes the
+  lockfile in the newer format, so every Dependabot pull request failed `yarn install --immutable` against Yarn 4.12.0.
+
 ## [v1.4.1] - 2026-12-01
 
 - Fix glob patterns matching URLs they should not. The URL is now cut into scheme, host and the rest before wildcards
