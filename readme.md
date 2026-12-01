@@ -68,7 +68,7 @@ always-ask pattern that would otherwise match the same URL.
 ### Pattern Container Mappings
 
 Use the settings page to define url pattern to container mappings. It is possible that some of the intermediate pages may have to either
-added to the exceptions list. For example, for opening a corporate github repo in a work container, the github login page may redirect to 
+added to the exceptions list. For example, for opening a corporate github repo in a work container, the github login page may redirect to
 the corporate login page. In this case, the itermediate github.com/enterprises page has to be added to the exceptions list.
 
 Here is the configuration which worked for me:
@@ -144,6 +144,17 @@ To load the extension in a development instance of Firefox with automatic reload
 yarn install
 npm run start
 ```
+
+### Git hooks
+
+Hooks are managed with [prek](https://prek.j178.dev), which reads `.pre-commit-config.yaml` and also works with the Python `pre-commit` tool. Install the hooks once per clone, then check every file:
+
+```shell
+prek install --install-hooks
+prek run --all-files
+```
+
+On commit the hooks fix whitespace and file endings, validate JSON and YAML, format YAML, scan for secrets, and refuse commits made directly on `main`. The commit message must follow [Conventional Commits](https://www.conventionalcommits.org). On push, `yarn test` runs.
 
 ### Building
 
