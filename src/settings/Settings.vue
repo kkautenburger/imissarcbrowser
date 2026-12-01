@@ -215,7 +215,7 @@
 import {toRaw} from 'vue'
 import {v4 as uuid} from 'uuid'
 
-import {getPatternError, suggestUrlPattern} from './urlPatternSuggestions.mjs'
+import {getPatternError, patternToRegExpSource, suggestUrlPattern} from './urlPatternSuggestions.mjs'
 
 const URL_DISCOVERY_MESSAGE_TYPE = 'url-discovery'
 const DISCOVERY_POLL_INTERVAL_MS = 750
@@ -258,7 +258,7 @@ export default {
         },
         ruleDraftMatchCount() {
             if (!this.ruleDraft || this.ruleDraftPatternError) return 0
-            const pattern = new RegExp(this.ruleDraft.pattern)
+            const pattern = new RegExp(patternToRegExpSource(this.ruleDraft.pattern))
             return this.discoveryCandidateUrls.filter(url => pattern.test(url)).length
         },
         canApplyRuleDraft() {

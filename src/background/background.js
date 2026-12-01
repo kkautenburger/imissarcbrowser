@@ -194,9 +194,24 @@
         }
     };
 
+    // BEGIN patternToRegExpSource
+    // KEEP IN SYNC with src/settings/urlPatternSuggestions.mjs (see tests/globPattern.test.mjs).
+    // "!" prefix = glob (as in Containerise); anything else is a regular expression.
+    const patternToRegExpSource = function (pattern) {
+        if (!pattern.startsWith('!')) return pattern;
+        const glob = pattern.slice(1);
+        const isUrlGlob = glob.includes('://');
+        const wildcard = isUrlGlob ? {'*': '.*', '?': '.'} : {'*': '[^/?#]*', '?': '[^/?#]'};
+        const body = [...glob]
+            .map(char => wildcard[char] ?? char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+            .join('');
+        return isUrlGlob ? `^${body}$` : `^https?://${body}(?::\\d+)?(?:[/?#].*)?$`;
+    };
+    // END patternToRegExpSource
+
     const matchesPattern = function (url, pattern) {
         try {
-            return new RegExp(pattern).test(url);
+            return new RegExp(patternToRegExpSource(pattern)).test(url);
         } catch (e) {
             console.warn("Ignoring invalid URL pattern:", pattern, e);
             return false;

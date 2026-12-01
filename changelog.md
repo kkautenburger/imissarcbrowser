@@ -2,7 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v1.4.0] - 2026-12-01
+
+Private fork of [Container Router](https://github.com/RashKash103/container-router) v1.3.0 (MPL-2.0), renamed
+iMissArcBrowser, with its own add-on ID.
+
+- Add glob patterns. A pattern starting with `!` is a glob, as in Containerise. `!*.amazon.co.uk` matches any
+  subdomain of that host, with any path. A glob that contains `://` is matched against the whole URL, where `*` matches
+  any run of characters. Patterns without `!` are regular expressions, as before.
 
 ## [v1.3.0]
 
