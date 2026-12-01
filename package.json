@@ -1,6 +1,6 @@
 {
     "name": "imissarcbrowser",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "A Firefox extension to route any URL (not just those with a specific domain) into a multi-account container",
     "repository": "https://github.com/kkautenburger/imissarcbrowser.git",
     "license": "MPL-2.0",
