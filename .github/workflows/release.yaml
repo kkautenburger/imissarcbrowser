@@ -67,11 +67,11 @@ jobs:
               env:
                   VERSION: ${{ steps.release.outputs.version }}
               run: |
-                  mv "dist/src.zip" "dist/container_router-$VERSION-source.zip"
+                  mv "dist/src.zip" "dist/imissarcbrowser-$VERSION-source.zip"
                   cd dist
                   sha256sum \
-                      "container_router-$VERSION.xpi" \
-                      "container_router-$VERSION-source.zip" > SHA256SUMS
+                      "imissarcbrowser-$VERSION.xpi" \
+                      "imissarcbrowser-$VERSION-source.zip" > SHA256SUMS
                   cat SHA256SUMS
 
             - name: Build the release notes
@@ -79,8 +79,9 @@ jobs:
                   TAG: ${{ steps.release.outputs.tag }}
                   VERSION: ${{ steps.release.outputs.version }}
               run: |
+                  # The heading carries a date, for example "## [v1.4.0] - 2026-12-01".
                   awk -v section="## [$TAG]" '
-                      $0 == section { found = 1; next }
+                      index($0, section) == 1 { found = 1; next }
                       found && /^## \[/ { exit }
                       found && (NF || started) { started = 1; print }
                   ' changelog.md > section.md
@@ -94,8 +95,8 @@ jobs:
                       cat section.md
                       echo "## Downloads"
                       echo
-                      echo "- \`container_router-$VERSION.xpi\`: the Firefox extension package"
-                      echo "- \`container_router-$VERSION-source.zip\`: the source archive addons.mozilla.org requires for review"
+                      echo "- \`imissarcbrowser-$VERSION.xpi\`: the Firefox extension package"
+                      echo "- \`imissarcbrowser-$VERSION-source.zip\`: the source archive addons.mozilla.org requires for review"
                       echo "- \`SHA256SUMS\`: SHA-256 checksums for both artifacts"
                   } > release-notes.md
                   cat release-notes.md
@@ -108,9 +109,9 @@ jobs:
               run: |
                   gh release create "$TAG" \
                       --verify-tag \
-                      --title "Container Router $TAG" \
+                      --title "iMissArcBrowser $TAG" \
                       --notes-file release-notes.md \
-                      "dist/container_router-$VERSION.xpi" \
-                      "dist/container_router-$VERSION-source.zip" \
+                      "dist/imissarcbrowser-$VERSION.xpi" \
+                      "dist/imissarcbrowser-$VERSION-source.zip" \
                       dist/SHA256SUMS
                   gh release view "$TAG" --json url --jq .url
