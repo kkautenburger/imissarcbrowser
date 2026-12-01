@@ -33,14 +33,14 @@ module.exports = {
         new VueLoaderPlugin(),
         new CopyPlugin({
             patterns: [
-                { 
-                    from: 'src/background', 
+                {
+                    from: 'src/background',
                     to: 'background',
                     info : {
                         minimized: true
                     }
                 },
-                { 
+                {
                     from: 'src/extension',
                     info : {
                         minimized: true

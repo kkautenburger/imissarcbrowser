@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.4.3] - 2026-12-01
+
+- Add a `.pre-commit-config.yaml` for [prek](https://prek.j178.dev): whitespace and file-ending fixes, JSON and YAML checks,
+  yamlfmt, gitleaks, a Conventional Commits check on the commit message, a guard against committing on `main`, and `yarn test` on push.
+- Apply the hooks' fixes to the existing files: trailing whitespace, final newlines, and yamlfmt layout of the workflow and
+  config files (the parsed YAML is unchanged). `.editorconfig` now sets `insert_final_newline = true` to match the hook.
+
 ## [v1.4.2] - 2026-12-01
 
 - Pin Yarn 4.19.0 in `mise.toml`, the current release, and regenerate `yarn.lock` with it. Dependabot writes the

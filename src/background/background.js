@@ -345,7 +345,7 @@
                     /* we are not contained yet */
                     debug("Cannot find tab container...: ", e, "url: ", url);
                 }
-        
+
                 const {active, index, windowId} = currentTab;
                 await browser.tabs.create({url: url + '', active, cookieStoreId, index, windowId});
                 debug(`Successfully replaced tab. cookieStoreId was '${cookieStoreId}'.`);
