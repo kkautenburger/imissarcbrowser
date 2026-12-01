@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "iMissArcBrowser",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "Route urls into multi-account containers with regular expressions. Contain every url by default, or only the ones you configure.",
     "default_locale": "en",
     "icons": {

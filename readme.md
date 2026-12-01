@@ -154,7 +154,7 @@ prek install --install-hooks
 prek run --all-files
 ```
 
-On commit the hooks fix whitespace and file endings, validate JSON and YAML, format YAML, scan for secrets, and refuse commits made directly on `main`. The commit message must follow [Conventional Commits](https://www.conventionalcommits.org). On push, `yarn test` runs.
+On commit the hooks fix whitespace and file endings, validate JSON and YAML, format YAML, scan for secrets, and refuse commits made directly on `main`. The commit message must follow [Conventional Commits](https://www.conventionalcommits.org). On push, `yarn test` runs. The `prek` GitHub Actions job runs every hook on all files for each pull request, so a hook skipped locally still fails there.
 
 ### Building
 

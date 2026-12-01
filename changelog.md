@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.4.4] - 2026-12-01
+
+- Add a `prek` GitHub Actions job that runs every hook in `.pre-commit-config.yaml` on all files for each pull request
+  and push to `main`. It skips only `no-commit-to-branch`, which would fail on any push to `main`. The action and the
+  checkout step are pinned to commit SHAs, and prek itself to 0.6.0.
+
 ## [v1.4.3] - 2026-12-01
 
 - Add a `.pre-commit-config.yaml` for [prek](https://prek.j178.dev): whitespace and file-ending fixes, JSON and YAML checks,

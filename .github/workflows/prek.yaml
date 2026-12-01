@@ -1,0 +1,27 @@
+---
+# Runs the same hooks as .pre-commit-config.yaml on every file, so a hook skipped locally still fails here.
+name: prek
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  prek:
+    runs-on: ubuntu-latest
+    env:
+      # Hooks that only make sense on a developer machine: a commit on main is how this check runs after a merge.
+      SKIP: no-commit-to-branch
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+        with:
+          prek-version: 0.6.0
